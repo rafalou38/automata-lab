@@ -1,0 +1,5 @@
+project-includes = [
+    "**/*.py*",
+    "**/*.ipynb",
+]
+search-path = ["/home/rafael-arch/.pyenv/versions/rjmi/lib/python3.10/site-packages"]

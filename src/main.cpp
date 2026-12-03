@@ -1,0 +1,51 @@
+#include <cstdio>
+
+#include <raylib.h>
+
+
+#include "Automaton.hpp"
+
+int width = 1080;
+int height = 720;
+
+Automaton gol(height / 4, width / 4);
+
+signed long last_update = 0;
+
+extern "C" void run_gol(rule_simple rule_fn, float freq)
+{
+    SetTraceLogLevel(LOG_WARNING);
+    SetConfigFlags(FLAG_MSAA_4X_HINT);
+
+    InitWindow(width, height, "RJMI");
+
+    while (!WindowShouldClose())
+    {
+        BeginDrawing();
+        ClearBackground(BLACK);
+
+        gol.draw(Rectangle{0, 0, (float)width, (float)height});
+
+        signed long now = std::chrono::duration_cast<std::chrono::milliseconds>(
+                              std::chrono::steady_clock::now().time_since_epoch())
+                              .count();
+        if (now - last_update > freq * 1000)
+        {
+            gol.step(rule_fn);
+            last_update = now;
+        }
+
+        char txt[100];
+        sprintf(txt, "FPS: %d Hz", GetFPS());
+        DrawText(txt, 5, 5, 10, RED);
+
+        EndDrawing();
+    }
+
+    CloseWindow();
+}
+
+int main(int argc, char *argv[])
+{
+    return 0;
+}

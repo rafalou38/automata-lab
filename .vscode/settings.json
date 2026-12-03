@@ -1,0 +1,7 @@
+{
+    "explorer.fileNesting.enabled": true,
+	"explorer.fileNesting.patterns": {
+		"*.cpp": "${capture}.hpp"
+	},
+	"cmake.sourceDirectory": "/home/rafael-arch/Documents/Travail/2026-2027 ENSTA 1/rjmi/eigen-5.0.1",
+}
