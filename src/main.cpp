@@ -1,6 +1,6 @@
 #include <cstdio>
-
 #include <raylib.h>
+#include <chrono>
 
 
 #include "Automaton.hpp"
@@ -11,6 +11,15 @@ int height = 720;
 Automaton gol(height / 4, width / 4);
 
 signed long last_update = 0;
+
+typedef void (*init_fun)(int rows, int cols, int *grille);
+
+extern "C" void load_grid(init_fun init){
+    init(gol.rows, gol.cols, gol.grid.data());
+
+    cout << "Grille initialisée" << endl;
+}
+
 
 extern "C" void run_gol(rule_simple rule_fn, float freq)
 {

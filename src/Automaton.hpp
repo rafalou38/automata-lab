@@ -2,6 +2,7 @@
 #include <Eigen/Dense>
 #include <raylib.h>
 #include <iostream>
+#include <stdio.h>
 
 using namespace std;
 using namespace Eigen;
@@ -10,12 +11,12 @@ typedef int(*rule_simple)(int neighbors, int current_state);
 
 class Automaton {
     private:
-        int rows;
-        int cols;
+    public:
         Eigen::ArrayXXi grid;
         Eigen::ArrayXXi grid_temp;
-
-    public:
+        
+        int rows;
+        int cols;
         Automaton(int r, int c);
         ~Automaton();
         void step(rule_simple rule);

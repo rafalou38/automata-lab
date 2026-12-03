@@ -1,10 +1,20 @@
-# Délai entre les mises a jour de l'automate (en secondes)
+from random import random
 vitesse = 0.1
 
-def initialiser_grille(rows, cols):
-    # Crée une grille initiale avec des cellules mortes (0)
-    pass
-    
+seuil = 0.1
+
+def rrng():
+    return random() < seuil
+
+def initialiser_grille(rows, cols, grille):
+    for i in range(rows):
+        for j in range(cols):
+            # if(j == 100):
+            #     grille[j * rows + i] = 1
+            # else:
+            #     grille[j * rows + i] = 0
+            grille[j * rows + i] = rrng()
+
 
 def gol(voisins, etat):
     if etat == 1:
