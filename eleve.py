@@ -1,19 +1,16 @@
 from random import random
-vitesse = 0.1
 
-seuil = 0.1
-
-def rrng():
-    return random() < seuil
+vitesse = 0.005
 
 def initialiser_grille(rows, cols, grille):
     for i in range(rows):
         for j in range(cols):
-            # if(j == 100):
-            #     grille[j * rows + i] = 1
-            # else:
-            #     grille[j * rows + i] = 0
-            grille[j * rows + i] = rrng()
+            # 60-70
+            if(i == rows/2 and j > 60 and j < cols - 60):
+                grille[j * rows + i] = 1
+            else:
+                grille[j * rows + i] = 0
+            # grille[j * rows + i] = random() < 0.2
 
 
 def gol(voisins, etat):

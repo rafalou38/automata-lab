@@ -8,6 +8,8 @@
 int width = 1080;
 int height = 720;
 
+bool paused = false;
+
 Automaton gol(height / 4, width / 4);
 
 signed long last_update = 0;
@@ -30,6 +32,10 @@ extern "C" void run_gol(rule_simple rule_fn, float freq)
 
     while (!WindowShouldClose())
     {
+
+        if(IsKeyPressed(KEY_SPACE)) paused = !paused;
+        if(IsKeyPressed(KEY_ENTER)) gol.step(rule_fn);
+
         BeginDrawing();
         ClearBackground(BLACK);
 
@@ -38,7 +44,7 @@ extern "C" void run_gol(rule_simple rule_fn, float freq)
         signed long now = std::chrono::duration_cast<std::chrono::milliseconds>(
                               std::chrono::steady_clock::now().time_since_epoch())
                               .count();
-        if (now - last_update > freq * 1000)
+        if (now - last_update > freq * 1000 && !paused)
         {
             gol.step(rule_fn);
             last_update = now;
